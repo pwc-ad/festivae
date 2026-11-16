@@ -2,10 +2,13 @@
   import type { Snippet } from "svelte";
   import { MediaQuery } from "svelte/reactivity";
 
-  let { children, fallback } = $props<{
+  let {
+    children,
+    fallback,
+  }: {
     children: Snippet;
     fallback?: Snippet;
-  }>();
+  } = $props();
 
   const motionSafeMatcher = new MediaQuery(
     "(prefers-reduced-motion: no-preference)",
@@ -15,5 +18,7 @@
 {#if motionSafeMatcher.current}
   {@render children()}
 {:else}
-  {@render fallback()}
+  {#if fallback}
+    {@render fallback()}
+  {/if}
 {/if}
