@@ -1,11 +1,11 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import type { HTMLButtonAttributes } from "svelte/elements";
   import CopyText from "./CopyText.svelte";
 
-  interface Props {
+  interface Props extends HTMLButtonAttributes {
     class: string;
     children: Snippet;
-    interestfor: string
   }
 
   const { class: className, children, ...rest }: Props = $props();

@@ -31,6 +31,15 @@ const ROUTES = [
     icon: "mdi:calendar-clock",
     smallIcon: true,
   },
+  {
+    cta: true,
+    class:
+      "animate-tada text-neutral-50 uppercase drop-shadow-centered drop-shadow-fae-green transition animate-duration-1000 animate-iteration-count-4 hover:animate-none focus:animate-none active:scale-90 motion-reduce:animate-none",
+    href: "/aportes",
+    name: "Aportes",
+    icon: "mdi:attach-money",
+    smallIcon: true,
+  },
 ] as const satisfies Array<Route>;
 
 const SOCIALS = [
@@ -55,17 +64,7 @@ const SOCIALS = [
       class="flex size-full items-center justify-around bg-neutral-900 p-4 text-xl text-neutral-400 uppercase inset-shadow-xs inset-shadow-neutral-50/50 sm:max-w-xl sm:justify-between sm:rounded-xl sm:border sm:border-white/5 sm:shadow-lg sm:inset-shadow-sm"
     >
       {
-        ROUTES.map((route) => (
-          <li>
-            <NavLink {...route} />
-          </li>
-        ))
-      }
-      <li>
-        <NavCopyBankAlias />
-      </li>
-      {
-        SOCIALS.map((route) => (
+        [...ROUTES, ...SOCIALS].map((route) => (
           <li>
             <NavLink {...route} />
           </li>

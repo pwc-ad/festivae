@@ -1,8 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
 
-import { navItemClass } from "./navStyles";
-
 import Link from "../Link.astro";
 import type { HTMLAttributes } from "astro/types";
 import NavHint from "./NavHint.astro";
@@ -10,6 +8,7 @@ import NavHint from "./NavHint.astro";
 const { routePattern: pathname } = Astro;
 
 interface Props extends HTMLAttributes<"a"> {
+  cta?: boolean;
   id?: string;
   href: string;
   icon: string;
@@ -17,7 +16,7 @@ interface Props extends HTMLAttributes<"a"> {
   smallIcon?: true;
 }
 
-const { href, icon, id = href, name, smallIcon, ...props } = Astro.props;
+const { cta, href, icon, id = href, name, smallIcon } = Astro.props;
 
 const Tag = href ? Link : "span";
 
@@ -29,15 +28,21 @@ const tagProps = href
       external: !href.startsWith("/"),
     }
   : { href: undefined as unknown as string };
+
+const isActivePath = pathname === href;
 ---
 
 <Tag
   class:list={[
-    "font-bold underline",
-    navItemClass,
-    pathname === href
-      ? "text-neutral-100 drop-shadow-fae-purple"
-      : "drop-shadow-transparent",
+    "font-bold uppercase underline drop-shadow-centered transition hover:text-neutral-100",
+    cta
+      ? "inline-block text-neutral-200 drop-shadow-centered drop-shadow-fae-green transition hover:drop-shadow-fae-green active:scale-90"
+      : "hover:drop-shadow-fae-purple/50",
+    !isActivePath &&
+      "animate-tada animate-duration-1000 animate-iteration-count-4 hover:animate-none focus:animate-none motion-reduce:animate-none",
+    cta && !isActivePath && "animate-tada",
+    !cta &&
+      (isActivePath ? "drop-shadow-fae-purple" : "drop-shadow-transparent"),
   ]}
   {...tagProps}
 >
