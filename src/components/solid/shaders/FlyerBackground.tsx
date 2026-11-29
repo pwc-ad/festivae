@@ -48,7 +48,6 @@ const getCenteredBoundingBox = (ratio: number) => {
 
 export default function ShaderEffect() {
   const [scales, setScales] = createStore(getScales());
-  const breakpointSm = remToPx(getCSSVariable("--breakpoint-sm"));
 
   const onResize = throttle(() => setScales(getScales()), 64);
 
@@ -71,6 +70,7 @@ export default function ShaderEffect() {
     >
       <Group>
         <ImageTexture
+          absolute
           boundingBox={getCenteredBoundingBox(scales.cover)}
           objectFit="cover"
           url={background.src} // Background
@@ -78,18 +78,18 @@ export default function ShaderEffect() {
         <MeshGradient
           blendMode="overlay"
           count={4}
-          drift={
-            isMotionSafe()
-              ? {
-                  type: "auto-animate",
-                  mode: "ping-pong",
-                  outputMin: 0,
-                  outputMax: 0.1,
-                  speed: 0.1,
-                  easing: "sine",
-                }
-              : 0.5
-          }
+          // drift={
+          //   isMotionSafe()
+          //     ? {
+          //         type: "auto-animate",
+          //         mode: "ping-pong",
+          //         outputMin: 0,
+          //         outputMax: 0.1,
+          //         speed: 0.1,
+          //         easing: "sine",
+          //       }
+          //     : 0.5
+          // }
           seed={20}
           smoothness={
             isMotionSafe()
@@ -108,30 +108,30 @@ export default function ShaderEffect() {
             { color: "#fca864", position: 0.65 },
             { color: "#fdc2d8", position: 0.9 },
           ]}
-          swirl={
-            isMotionSafe()
-              ? {
-                  type: "auto-animate",
-                  mode: "ping-pong",
-                  outputMin: -0.1,
-                  outputMax: 0.1,
-                  speed: 0.1,
-                  easing: "sine",
-                }
-              : 0
-          }
+          // swirl={
+          //   isMotionSafe()
+          //     ? {
+          //         type: "auto-animate",
+          //         mode: "ping-pong",
+          //         outputMin: -0.1,
+          //         outputMax: 0.1,
+          //         speed: 0.1,
+          //         easing: "sine",
+          //       }
+          //     : 0
+          // }
           variation={1}
-          wrapping={
-            isMotionSafe()
-              ? {
-                  type: "auto-animate",
-                  mode: "ping-pong",
-                  outputMin: 0,
-                  outputMax: 0.05,
-                  speed: 0.1,
-                }
-              : 0.03
-          }
+          // wrapping={
+          //   isMotionSafe()
+          //     ? {
+          //         type: "auto-animate",
+          //         mode: "ping-pong",
+          //         outputMin: 0,
+          //         outputMax: 0.05,
+          //         speed: 0.1,
+          //       }
+          //     : 0.03
+          // }
         />
         <ImageTexture
           boundingBox={getCenteredBoundingBox(scales.contain)}
