@@ -1,4 +1,6 @@
+import { cx } from "class-variance-authority";
 import { throttle } from "es-toolkit";
+import type { BoundingBoxInput } from "shaders/core";
 import {
   Shader,
   BrushedMetal,
@@ -9,24 +11,21 @@ import {
   SolidColor,
 } from "shaders/solid";
 import { createSignal, onCleanup, onMount } from "solid-js";
+import { createStore } from "solid-js/store";
 
+import isMotionSafe from "../primitives/motion-safe";
 import background from "../../../assets/background.png";
 import foreground from "../../../assets/foreground.png";
-
-import { cx } from "class-variance-authority";
-import type { BoundingBoxInput } from "shaders/core";
-import { createStore } from "solid-js/store";
-import isMotionSafe from "../primitives/motion-safe";
+import { getCSSVariable, remToPx } from "../../../lib/utils/css";
 
 const [hasFadedIn, setHasFadedIn] = createSignal(false);
 
 const imageWidth = 1080;
 const imageHeight = 1440;
-const smallSize = 576;
 
 const getWindowSize = () => ({
-  height: window.innerHeight,
   width: window.innerWidth,
+  height: window.innerHeight,
 });
 
 const getScales = () => {
@@ -36,37 +35,27 @@ const getScales = () => {
   return {
     contain: Math.min(...ratios),
     cover: Math.max(...ratios),
-    isSmallWidth: width < smallSize,
-    isSmallHeight: height < smallSize,
   } as const;
 };
 
-const getCenteredBoundingBox = (scale: number) => {
+const getCenteredBoundingBox = (ratio: number) => {
   return {
-    width: { value: imageWidth * scale, unit: "px" },
-    height: { value: imageHeight * scale, unit: "px" },
+    width: { value: imageWidth * ratio, unit: "px" },
+    height: { value: imageHeight * ratio, unit: "px" },
     origin: "center",
   } satisfies BoundingBoxInput;
 };
 
 export default function ShaderEffect() {
   const [scales, setScales] = createStore(getScales());
+  const breakpointSm = remToPx(getCSSVariable("--breakpoint-sm"));
 
-  const onResize = throttle(() => {
-    setScales(getScales());
-  }, 48);
-
-  const backgroundImageBoundingBox = () => getCenteredBoundingBox(scales.cover);
-  const foregroundImageBoundingBox = () =>
-    getCenteredBoundingBox(
-      scales.isSmallWidth || scales.isSmallHeight
-        ? scales.cover
-        : scales.contain,
-    );
+  const onResize = throttle(() => setScales(getScales()), 64);
 
   onMount(() => {
     window.addEventListener("resize", onResize, { passive: true });
   });
+
   onCleanup(() => {
     window.removeEventListener("resize", onResize);
   });
@@ -82,7 +71,8 @@ export default function ShaderEffect() {
     >
       <Group>
         <ImageTexture
-          boundingBox={backgroundImageBoundingBox()}
+          boundingBox={getCenteredBoundingBox(scales.cover)}
+          objectFit="cover"
           url={background.src} // Background
         />
         <MeshGradient
@@ -144,7 +134,8 @@ export default function ShaderEffect() {
           }
         />
         <ImageTexture
-          boundingBox={foregroundImageBoundingBox()}
+          boundingBox={getCenteredBoundingBox(scales.contain)}
+          objectFit="contain"
           url={foreground.src}
         />
       </Group>
@@ -152,7 +143,7 @@ export default function ShaderEffect() {
         <BrushedMetal
           rotation={335}
           // scale={0.0139}
-          scale={scales.cover * 0.025}
+          scale={0.025}
           shape={{
             type: "polygonSDF",
             radius: 0.35,
