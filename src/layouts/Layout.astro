@@ -11,6 +11,8 @@ import SkipTo from "../components/SkipTo.astro";
 import Background from "../components/solid/shaders/FlyerBackground";
 import GlowTag from "../components/GlowTag.astro";
 import Link from "../components/Link.astro";
+import text from "../assets/text.png";
+import { Image } from "astro:assets";
 // import BackgroundImage from "../components/BackgroundImage.astro";
 
 const {
@@ -141,18 +143,17 @@ const info = [
   </head>
   <body
     class="relative min-h-dvh overflow-x-hidden bg-neutral-950 font-body text-neutral-50 text-shadow-centered text-shadow-neutral-950 selection:bg-fae-orange selection:text-neutral-50"
-    class:list={[className, classList, !removeBackground && "pt-80"]}
+    class:list={[className, classList]}
   >
     <SkipTo name="Contenido" href="#content" />
     <SkipTo name="Navegación" href="#navigation" />
-
     {
       !removeBackground && (
         <Fragment>
-          <header class="absolute inset-x-0 top-0 flex flex-col items-center gap-36 px-4 py-8">
+          <header class="flex w-full justify-center">
             <div
               aria-hidden="true"
-              class="flex w-full max-w-(--breakpoint-sm) flex-col justify-center px-[0.1dvw] font-headings font-bold tracking-normal uppercase sm:px-6"
+              class="flex w-full max-w-(--breakpoint-sm) flex-col items-center justify-center gap-4 px-4 py-8 font-headings font-bold tracking-normal uppercase sm:px-10"
             >
               <p class="flex w-full flex-wrap items-center justify-between gap-1 text-[4dvw] sm:text-2xl sm:tracking-wider">
                 {info.map((item) => {
@@ -169,24 +170,25 @@ const info = [
                   );
                 })}
               </p>
-              <h1 class="flex h-32 w-full items-center justify-center bg-clip-text text-center text-6xl tracking-wider text-transparent transition text-shadow-none sm:text-9xl starting:text-neutral-50">
-                FestivAE
-              </h1>
-              <h2 class="w-full text-xl text-fae-orange sm:text-3xl sm:tracking-wider">
-                Festival de Artes Electrónicas
-              </h2>
-              <p class="w-full text-right text-xl normal-case sm:text-3xl">
-                {[DATE_UTC, DATE_END_UTC]
-                  .map((time) =>
-                    time.toLocaleTimeString("es-AR", {
-                      hour: "2-digit",
-                      hour12: false,
-                      timeZone: "utc",
-                    }),
-                  )
-                  .join(" a ")}{" "}
-                hs - Entrada libre y gratuita
-              </p>
+              <h1 class="sr-only">FestivAE</h1>
+              <Image src={text} alt="FestivAE" class="uppercase" priority />
+              <div>
+                <h2 class="w-full text-xl text-fae-orange sm:text-3xl sm:tracking-wider">
+                  Festival de Artes Electrónicas
+                </h2>
+                <p class="w-full text-right text-xl normal-case sm:text-3xl">
+                  {[DATE_UTC, DATE_END_UTC]
+                    .map((time) =>
+                      time.toLocaleTimeString("es-AR", {
+                        hour: "2-digit",
+                        hour12: false,
+                        timeZone: "utc",
+                      }),
+                    )
+                    .join(" a ")}{" "}
+                  hs - Entrada libre y gratuita
+                </p>
+              </div>
             </div>
             <p class="sr-only">
               FestivAE (festival de Artes Electrónicas), décima edición,{" "}
