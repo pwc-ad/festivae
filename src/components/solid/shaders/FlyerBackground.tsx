@@ -16,7 +16,6 @@ import { createStore } from "solid-js/store";
 import isMotionSafe from "../primitives/motion-safe";
 import background from "../../../assets/background.png";
 import foreground from "../../../assets/foreground.png";
-import { getCSSVariable, remToPx } from "../../../lib/utils/css";
 
 const [hasFadedIn, setHasFadedIn] = createSignal(false);
 
@@ -24,8 +23,8 @@ const imageWidth = 1080;
 const imageHeight = 1440;
 
 const getWindowSize = () => ({
-  width: window.innerWidth,
-  height: window.innerHeight,
+  width: window.outerWidth,
+  height: window.outerHeight,
 });
 
 const getScales = () => {
