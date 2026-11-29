@@ -1,0 +1,39 @@
+---
+import type {
+  HTMLAttributes,
+  HTMLTag,
+  PolymorphicAttributes,
+  ComponentProps,
+} from "astro/types";
+
+import type { Component } from "../types";
+
+type Props<Tag extends HTMLTag | ((p: any) => any)> = Tag extends HTMLTag
+  ? PolymorphicAttributes<{
+      as: Tag;
+    }> &
+      HTMLAttributes<Tag>
+  : Tag extends Component
+    ? {
+        as: Tag;
+      } & ComponentProps<Tag>
+    : never;
+
+const {
+  as: Tag = "span" as any,
+  class: classname,
+  "class:list": classlist,
+  ...props
+} = Astro.props;
+---
+
+<Tag
+  class:list={[
+    "px-4 py-3 font-bold uppercase drop-shadow-centered transition hover:text-neutral-100",
+    classname,
+    classlist,
+  ]}
+  {...props}
+>
+  <slot />
+</Tag>

@@ -4,11 +4,14 @@ import { Font, getImage } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import type { ComponentProps } from "astro/types";
 import ogImage from "../assets/og-image.png";
-import { DATE_UTC } from "../lib/constants";
+import { DATE_DISPLAY, DATE_UTC, DATE_END_UTC } from "../lib/constants";
 import Nav from "../components/Nav/Nav.astro";
 import "../styles/global.css";
 import SkipTo from "../components/SkipTo.astro";
-import BackgroundImage from "../components/BackgroundImage.astro";
+import Background from "../components/solid/shaders/FlyerBackground";
+import GlowTag from "../components/GlowTag.astro";
+import Link from "../components/Link.astro";
+// import BackgroundImage from "../components/BackgroundImage.astro";
 
 const {
   src: ogImageSrc,
@@ -22,8 +25,9 @@ const {
   height: 630,
 });
 
-type Props = Omit<ComponentProps<typeof SEO>, "titleDefault"> &
-  Pick<astroHTML.JSX.HTMLAttributes, "class" | "class:list"> &
+type Props = Omit<ComponentProps<typeof SEO>, "titleDefault"> & {
+  removeBackground?: boolean;
+} & Pick<astroHTML.JSX.HTMLAttributes, "class" | "class:list"> &
   (
     | {
         index: true;
@@ -40,6 +44,7 @@ const {
   "class:list": classList,
   section,
   index,
+  removeBackground,
   ...props
 } = Astro.props;
 
@@ -58,6 +63,38 @@ const image = new URL(
   `${ogImageSrc}?cache=${crypto.randomUUID()}`,
   url,
 ).toString();
+
+const dateSegments = [
+  {
+    day: "numeric",
+  },
+  { month: "numeric" },
+  { year: "numeric" },
+] as const satisfies Array<Intl.DateTimeFormatOptions>;
+
+const info = [
+  "Edición X",
+  "—",
+  {
+    label: "UNTREF Villa Lynch",
+    href: "https://www.google.com/maps/place/UNTREF+Sede+Lynch/@-34.5988708,-58.5278781,19z/data=!4m6!3m5!1s0x95bcb7bf5c7fe83b:0x5694f47b93932ceb!8m2!3d-34.5984469!4d-58.5277789!16s%2Fg%2F11b8jctkgn?entry=ttu",
+  },
+  "—",
+  dateSegments
+    .map((options) =>
+      DATE_UTC.toLocaleDateString("es-AR", {
+        ...options,
+        timeZone: "utc",
+      }),
+    )
+    .join("."),
+] as const satisfies Array<
+  | string
+  | {
+      label: string;
+      href: string;
+    }
+>;
 ---
 
 <!doctype html>
@@ -103,13 +140,70 @@ const image = new URL(
     <ClientRouter />
   </head>
   <body
-    class="relative overflow-x-hidden bg-neutral-950 font-body text-neutral-50"
-    class:list={[className, classList]}
+    class="relative min-h-dvh overflow-x-hidden bg-neutral-950 font-body text-neutral-50 text-shadow-centered text-shadow-neutral-950 selection:bg-fae-orange selection:text-neutral-50"
+    class:list={[className, classList, !removeBackground && "pt-60"]}
   >
     <SkipTo name="Contenido" href="#content" />
     <SkipTo name="Navegación" href="#navigation" />
+
+    {
+      !removeBackground && (
+        <Fragment>
+          <header class="absolute inset-x-0 top-0 flex flex-col items-center gap-36 px-4 py-8">
+            <div
+              aria-hidden="true"
+              class="flex w-full max-w-(--breakpoint-sm) flex-col justify-center px-[0.1dvw] font-headings font-bold tracking-normal uppercase sm:px-6"
+            >
+              <p class="flex w-full flex-wrap items-center justify-between gap-1 text-[4dvw] sm:text-2xl sm:tracking-wider">
+                {info.map((item) => {
+                  if (typeof item === "string") {
+                    return <span class="shrink-0">{item}</span>;
+                  }
+
+                  const { label, href } = item;
+
+                  return (
+                    <Link href={href} external>
+                      {label}
+                    </Link>
+                  );
+                })}
+              </p>
+              <h1 class="w-full bg-clip-text text-center text-9xl tracking-wider text-transparent transition text-shadow-none starting:text-neutral-50">
+                FestivAE
+              </h1>
+              <h2 class="w-full text-3xl tracking-wider text-fae-orange">
+                Festival de Artes Electrónicas
+              </h2>
+              <p class="w-full text-right text-3xl normal-case">
+                {[DATE_UTC, DATE_END_UTC]
+                  .map((time) =>
+                    time.toLocaleTimeString("es-AR", {
+                      hour: "2-digit",
+                      hour12: false,
+                      timeZone: "utc",
+                    }),
+                  )
+                  .join(" a ")}{" "}
+                hs - Entrada libre y gratuita
+              </p>
+            </div>
+            <p class="sr-only">
+              FestivAE (festival de Artes Electrónicas), décima edición,{" "}
+              {DATE_DISPLAY}{" "}
+            </p>
+          </header>
+          <div
+            aria-hidden="true"
+            class="fixed inset-0 -z-10 flex h-dvh w-dvw overflow-hidden"
+          >
+            <Background transition:persist client:only="solid-js" />
+          </div>
+        </Fragment>
+      )
+    }
     <slot />
     <Nav />
-    {!index && <BackgroundImage />}
+    <!-- {!index && <BackgroundImage />} -->
   </body>
 </html>

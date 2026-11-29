@@ -1,26 +1,105 @@
 ---
-import sillas from "../assets/sillas.png";
-import GlowTag from "../components/GlowTag.astro";
-import Logo from "../components/Logo.astro";
-import InteractiveBackground from "../components/svelte/shaders/InteractiveBackground.svelte";
+// import sillas from "../assets/sillas.png";
+// import GlowTag from "../components/GlowTag.astro";
+// import Logo from "../components/Logo.astro";
+// import InteractiveBackground from "../components/solid/InteractiveFestivAEXBackground";
 import Layout from "../layouts/Layout.astro";
-import {
-  DATE_SHORT,
-  FULL_DATE_WITH_TIME_ACCESSIBLE,
-  TIME_ABBR,
-} from "../utils/formattedDate";
-import FadeImage from "../components/FadeImage.astro";
+// import {
+//   DATE_SHORT,
+//   FULL_DATE_WITH_TIME_ACCESSIBLE,
+//   TIME_ABBR,
+// } from "../utils/formattedDate";
+// import FadeImage from "../components/FadeImage.astro";
 // import Countdown from "../components/svelte/Countdown.svelte";
-import Link from "../components/Link.astro";
+// import Link from "../components/Link.astro";
 import Main from "../components/Main.astro";
-import { getSillas } from "../lib/images";
+// import { getSillas } from "../lib/images";
+import { type LinkObject } from "../lib/constants";
+import Link from "../components/Link.astro";
 
-const { src: sillasSrc } = await getSillas();
+// const { src: sillasSrc } = await getSillas();
+const lineup = [
+  {
+    label: "Anatomía del saqueo",
+    link: "trukain",
+  },
+  {
+    label: "Battito B2B Cousie",
+    links: ["battito.o", "_ferminnnn"],
+  },
+  {
+    label: "Sindicato Drone",
+    link: "sindicatodeldrone",
+  },
+  {
+    label: "Vuelo Nocturno",
+    link: "vuelonocturnobanda",
+  },
+  {
+    label: "Croma Ki",
+    links: ["lucatelmo_", "julidw__"],
+  },
+  {
+    label: "Jump3r",
+    link: "jump3r___",
+  },
+  {
+    label: "Paimei",
+    link: "paimei.kon",
+  },
+  {
+    label: "MVKV",
+    link: "cruzoblander",
+  },
+  {
+    label: "GNL",
+    link: "gasnaturalicuado",
+  },
+] as const satisfies Array<
+  { label: string } & ({ link: string } | { links: Array<string> })
+>;
 ---
 
 <Layout index>
   <Main>
-    <article
+    <article id="content" class="flex flex-col items-center justify-center">
+      <header class="sr-only">
+        <h3>Lineup del escenario:</h3>
+      </header>
+      <ul class="w-full max-w-xl text-right font-body text-3xl uppercase">
+        {
+          lineup.map((item) => {
+            if ("links" in item) {
+              const { label, links } = item;
+
+              const [a1, a2] = links.map((artist) => (
+                <Link external href={`https://www.instagram.com/${artist}`}>
+                  @{artist}
+                </Link>
+              ));
+
+              return (
+                <li>
+                  {label} — {a1} {a2}
+                </li>
+              );
+            }
+            const { link, label } = item;
+
+            return (
+              <li>
+                {label} —{" "}
+                <Link external href={`https://www.instagram.com/${link}`}>
+                  @{link}
+                </Link>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </article>
+  </Main>
+  <!-- <article
       id="content"
       class="flex w-full flex-col items-center justify-center gap-10"
     >
@@ -56,8 +135,8 @@ const { src: sillasSrc } = await getSillas();
             En defensa de la universidad pública
           </h2>
         </div>
-      </header>
-      <!-- <section
+      </header> -->
+  <!-- <section
         id="countdown"
         aria-hidden="true"
         class="w-full drop-shadow-centered-xl drop-shadow-fae-purple/20"
@@ -73,7 +152,7 @@ const { src: sillasSrc } = await getSillas();
           </Countdown>
         </GlowTag>
       </section> -->
-      <section id="vivo">
+  <!-- <section id="vivo">
         <iframe
           class="aspect-video w-full"
           width="560"
@@ -182,15 +261,6 @@ const { src: sillasSrc } = await getSillas();
           </Link>
         </GlowTag>
       </footer>
-    </article>
-  </Main>
-  <InteractiveBackground fallbackImageSrc={sillasSrc} client:optimal />
-  <FadeImage
-    class="fixed inset-0 -z-10 size-full object-cover"
-    fit="cover"
-    src={sillas}
-    alt="Sillas apiladas"
-    layout="constrained"
-    optimal={false}
-  />
+    </article> -->
 </Layout>
+<!-- <InteractiveBackground client:only="solid-js" /> -->

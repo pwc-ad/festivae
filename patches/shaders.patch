@@ -1,0 +1,44 @@
+diff --git a/dist/core/Text-CuszItpd.js b/dist/core/Text-CuszItpd.js
+index fbeb2f88acfd5578ec6aa1fb15f7393349f98c37..d98803148d9ede464c03012305d75f0b9d9cda6b 100644
+--- a/dist/core/Text-CuszItpd.js
++++ b/dist/core/Text-CuszItpd.js
+@@ -241,11 +241,11 @@ function measureText(spec) {
+ 		inkAscentPer100: 80,
+ 		inkDescentPer100: 20
+ 	};
+-	const fontLoaded = isFontAvailable(spec.fontFamily, spec.fontWeight, spec.italic);
++  const fontLoaded = isFontAvailable(spec.fontFamily, spec.fontWeight, spec.italic);
+ 	const key = `${generation}|${fontLoaded ? 1 : 0}|${spec.fontFamily}|${spec.fontWeight}|${spec.italic ? 1 : 0}|${spec.letterSpacingEm}|${text}`;
+ 	const cached = cache.get(key);
+ 	if (cached) return cached;
+-	ctx.font = `${spec.italic ? "italic " : ""}${spec.fontWeight} 100px "${spec.fontFamily}", sans-serif`;
++  ctx.font = `${spec.italic ? "italic " : ""}${spec.fontWeight} 100px "${spec.fontFamily}", sans-serif`;
+ 	if (letterSpacingSupported) ctx.letterSpacing = `${spec.letterSpacingEm * 100}px`;
+ 	const metrics = ctx.measureText(text);
+ 	let widthPer100 = metrics.width;
+@@ -415,7 +415,7 @@ function createGlyphRasterHost(params) {
+ 			return `${p.fontFamily}|${p.fontWeight}|${p.italic}`;
+ 		},
+ 		load: () => {
+-			const p = readProps();
++      const p = readProps();
+ 			return loadGoogleFont(p.fontFamily, p.fontWeight, p.italic);
+ 		},
+ 		onLoaded: () => {
+diff --git a/dist/core/std-DL2iZlL6.js b/dist/core/std-DL2iZlL6.js
+index 0414f94a25cca8309a848df9335d087a462a0834..82f136e351664a54167ab98426b31967f33c56a1 100644
+--- a/dist/core/std-DL2iZlL6.js
++++ b/dist/core/std-DL2iZlL6.js
+@@ -107072,8 +107072,10 @@ var loadedFonts = /* @__PURE__ */ new Set();
+ var pendingLoads = /* @__PURE__ */ new Map();
+ function loadGoogleFont(family, weight = 400, italic = false) {
+ 	if (typeof document === "undefined" || !family) return Promise.resolve();
+-	const key = `${family}|${weight}|${italic}`;
+-	if (loadedFonts.has(key)) return Promise.resolve();
++  const key = `${family}|${weight}|${italic}`;
++  if (loadedFonts.has(key) || isFontAvailable(family, weight, italic)) {
++    return Promise.resolve();
++  }
+ 	const pending$1 = pendingLoads.get(key);
+ 	if (pending$1) return pending$1;
+ 	const promise = loadFontLink(family, weight, italic).catch(() => {
