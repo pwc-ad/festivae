@@ -111,7 +111,9 @@ export default function ShaderEffect() {
 
   // TODO fix
   const textOffset = () =>
-    textOffsetPx + (1 - scales.zoom) * textOffsetPx * scales.cover - scroll();
+    textOffsetPx * (scales.isSmallWidth ? 0.75 : 1) +
+    (1 - scales.zoom) * textOffsetPx * scales.cover -
+    scroll();
 
   createEffect(() => {
     if (fontsReady()) {

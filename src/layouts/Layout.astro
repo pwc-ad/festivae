@@ -101,7 +101,7 @@ const info = [
 <html lang="es" class="scrollbar-gutter-stable scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <SEO
       charset="utf-8"
@@ -141,7 +141,7 @@ const info = [
   </head>
   <body
     class="relative min-h-dvh overflow-x-hidden bg-neutral-950 font-body text-neutral-50 text-shadow-centered text-shadow-neutral-950 selection:bg-fae-orange selection:text-neutral-50"
-    class:list={[className, classList, !removeBackground && "pt-60"]}
+    class:list={[className, classList, !removeBackground && "pt-80"]}
   >
     <SkipTo name="Contenido" href="#content" />
     <SkipTo name="Navegación" href="#navigation" />
@@ -169,13 +169,13 @@ const info = [
                   );
                 })}
               </p>
-              <h1 class="w-full bg-clip-text text-center text-9xl tracking-wider text-transparent transition text-shadow-none starting:text-neutral-50">
+              <h1 class="flex h-32 w-full items-center justify-center bg-clip-text text-center text-6xl tracking-wider text-transparent transition text-shadow-none sm:text-9xl starting:text-neutral-50">
                 FestivAE
               </h1>
-              <h2 class="w-full text-3xl tracking-wider text-fae-orange">
+              <h2 class="w-full text-xl text-fae-orange sm:text-3xl sm:tracking-wider">
                 Festival de Artes Electrónicas
               </h2>
-              <p class="w-full text-right text-3xl normal-case">
+              <p class="w-full text-right text-xl normal-case sm:text-3xl">
                 {[DATE_UTC, DATE_END_UTC]
                   .map((time) =>
                     time.toLocaleTimeString("es-AR", {
