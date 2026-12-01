@@ -12,6 +12,8 @@ import Background from "../components/solid/shaders/FlyerBackground";
 import GlowTag from "../components/GlowTag.astro";
 import Link from "../components/Link.astro";
 import text from "../assets/text.png";
+import background from "../assets/background.png";
+import foreground from "../assets/foreground.png";
 import { Image } from "astro:assets";
 // import BackgroundImage from "../components/BackgroundImage.astro";
 
@@ -197,8 +199,18 @@ const info = [
           </header>
           <div
             aria-hidden="true"
-            class="fixed inset-0 -z-10 flex h-dvh w-dvw overflow-hidden"
+            class="fixed inset-0 -z-10 flex h-dvh w-dvw items-center justify-center overflow-hidden"
           >
+            <Image
+              class="absolute inset-0 w-full object-cover"
+              src={background}
+              alt=""
+            />
+            <Image
+              class="relative z-10 w-full max-w-(--breakpoint-md) object-contain"
+              src={foreground}
+              alt=""
+            />
             <Background transition:persist client:only="solid-js" />
           </div>
         </Fragment>
