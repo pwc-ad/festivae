@@ -19,8 +19,6 @@
     "astro-icon": "^1.1.5",
     "astro-seo": "^0.8.4",
     "class-variance-authority": "^0.7.1",
-    "es-toolkit": "^1.53.2",
-    "motion": "^12.42.2",
     "shaders": "^4.0.7",
     "solid-js": "^1.9.20",
     "svelte": "^5.56.4",

@@ -1,13 +1,9 @@
 import { cx } from "class-variance-authority";
-import { throttle } from "es-toolkit";
-import type { BoundingBoxInput } from "shaders/core";
 import {
   Shader,
   BrushedMetal,
   DotGrid,
   Group,
-  ImageTexture,
-  MeshGradient,
   SolidColor,
 } from "shaders/solid";
 import { createSignal } from "solid-js";

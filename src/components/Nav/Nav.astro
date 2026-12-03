@@ -1,5 +1,6 @@
 ---
 import type { ComponentProps } from "astro/types";
+import { Icon } from "astro-icon/components";
 
 import Popover from "../solid/Popover.tsx";
 
@@ -9,22 +10,21 @@ import Link from "../Link.astro";
 
 const { routePattern: pathname } = Astro;
 
-type Route = ComponentProps<typeof NavLink>;
+type Route = Partial<ComponentProps<typeof NavLink>>;
 
 const NAV_ROUTES = [
   {
     href: "/",
     name: "Inicio",
-    icon: "mdi:house",
-    smallIcon: true,
   },
   {
     cta: true,
-    class:
-      "animate-tada text-neutral-50 uppercase drop-shadow-centered drop-shadow-fae-green transition animate-duration-1000 animate-iteration-count-4 hover:animate-none focus:animate-none active:scale-90 motion-reduce:animate-none",
     href: "/aportes",
     name: "Aportes",
-    icon: "mdi:attach-money",
+  },
+  {
+    href: "/mapa",
+    name: "Mapa",
     smallIcon: true,
   },
 ] as const satisfies Array<Route>;
@@ -32,13 +32,11 @@ const MENU_ROUTES = [
   {
     href: "/codigo-de-convivencia",
     name: "Convivencia",
-    icon: "mdi:file-document-alert",
     smallIcon: true,
   },
   {
-    href: "/mapa",
-    name: "Mapa",
-    icon: "mdi:map-search",
+    href: "/obras-destacadas",
+    name: "Obras destacadas",
     smallIcon: true,
   },
 ] as const satisfies Array<Route>;
@@ -62,21 +60,51 @@ const SOCIALS = [
     class="fixed bottom-0 z-20 flex h-16 w-full items-center justify-center sm:bottom-4"
   >
     <ul
-      class="flex w-full items-center bg-neutral-900 p-2 text-xl text-neutral-400 uppercase inset-shadow-xs inset-shadow-neutral-50/50 sm:max-w-xl sm:justify-between sm:rounded-xl sm:border sm:border-white/5 sm:shadow-lg sm:inset-shadow-sm"
+      class="flex w-full items-center justify-center bg-neutral-900 p-2 text-xl text-neutral-400 uppercase inset-shadow-xs inset-shadow-neutral-50/50 sm:max-w-max sm:rounded-xl sm:border sm:border-white/5 sm:shadow-lg sm:inset-shadow-sm"
+      id="navigation"
+      tabindex="-1"
     >
       {
-        NAV_ROUTES.map(({ href, name, ...rest }) => (
-          <li>
-            <NavElement
-              as="a"
-              class="block w-full underline"
-              class:list={"class" in rest ? [rest.class] : undefined}
-              href={href}
-            >
-              {name}
-            </NavElement>
-          </li>
-        ))
+        NAV_ROUTES.map(({ href, name, ...rest }) => {
+          const isCta = "cta" in rest;
+          const isPath = pathname === href;
+          return (
+            <li>
+              <NavElement
+                as="a"
+                class="block w-full underline"
+                class:list={[
+                  isCta &&
+                    "text-neutral-50 uppercase drop-shadow-centered drop-shadow-fae-green transition active:scale-90",
+                  isCta &&
+                    !isPath &&
+                    "animate-tada animate-duration-1000 animate-iteration-count-4 hover:animate-none focus:animate-none motion-reduce:animate-none",
+                  isPath && "text-neutral-50",
+                ]}
+                {href}
+              >
+                {name}
+              </NavElement>
+            </li>
+          );
+        })
+      }
+      {
+        MENU_ROUTES.map(({ href, name }) => {
+          const isPath = pathname === href;
+          return (
+            <li class="max-md:hidden">
+              <NavElement
+                as="a"
+                class="block w-full underline"
+                class:list={[isPath && "text-neutral-50"]}
+                {href}
+              >
+                {name}
+              </NavElement>
+            </li>
+          );
+        })
       }
       <li>
         <Popover client:load>
@@ -84,7 +112,7 @@ const SOCIALS = [
             <ul>
               {
                 MENU_ROUTES.map(({ href, name }) => (
-                  <li class="block">
+                  <li class="block md:hidden">
                     <NavElement as="a" class="block w-full underline" {href}>
                       {name}
                     </NavElement>
@@ -92,17 +120,29 @@ const SOCIALS = [
                 ))
               }
               {
-                SOCIALS.map(({ href, name }) => (
+                SOCIALS.map(({ href, name, icon }) => (
                   <li class="block">
-                    <Link class="block px-4 py-3" external {href}>
-                      {name}
+                    <Link
+                      class="flex items-center justify-between gap-3 px-4 py-3"
+                      external
+                      {href}
+                    >
+                      {name}{" "}
+                      <Icon class="size-6" name={icon} aria-hidden="true" />
                     </Link>
                   </li>
                 ))
               }
             </ul>
           </div>
-          <NavElement slot="trigger">Menu</NavElement>
+          <NavElement
+            class="block"
+            class:list={[
+              !NAV_ROUTES.some(({ href }) => href === pathname) &&
+                "text-neutral-50",
+            ]}
+            slot="trigger">Menu</NavElement
+          >
         </Popover>
       </li>
     </ul>

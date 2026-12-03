@@ -1,22 +1,24 @@
 ---
 import type { ComponentProps } from "astro/types";
-import FadeImage from "./FadeImage.astro";
 import { Icon } from "astro-icon/components";
+import FadeImage from "./FadeImage.astro";
 
 type Props = ComponentProps<typeof FadeImage> & {
   id: string;
-  invertClose?: true;
+  lightboxClass?: string;
+  invertClose?: boolean;
 };
 
 const {
   class: className,
   "class:list": classList,
+  lightboxClass,
   id,
   invertClose,
   ...props
 } = Astro.props;
 
-// TODO fix the behavior in Safari
+// TODO fix the behavior in Safari and use dialog component
 ---
 
 <FadeImage class:list={["md:hidden", className, classList]} {...props} />
@@ -24,9 +26,9 @@ const {
 <button
   aria-label="Abrir imagen en mayor tamaño"
   class="cursor-pointer active:scale-95 motion-safe:transition max-md:hidden"
+  command="show-modal"
   commandfor={id}
   data-lightbox={id}
-  command="show-modal"
   type="button"
 >
   <FadeImage class:list={[className, classList]} {...props} />
@@ -34,6 +36,7 @@ const {
 
 <dialog
   class="animate-dialog fixed inset-0 z-50 m-auto rounded-xl border border-neutral-50 bg-neutral-900 p-0 normal-case shadow-2xl inset-shadow-sm inset-shadow-neutral-50/50 transition motion-reduce:animate-dialog-duration-0"
+  class:list={[lightboxClass]}
   style={{
     "--tw-anim-dialog-backdrop-background":
       "color-mix(in oklab, var(--color-neutral-900) 50%, transparent);",
@@ -42,18 +45,21 @@ const {
   id={id}
 >
   <button
-    class:list={[
-      "fixed top-4 right-4 z-20 cursor-pointer rounded-full p-2",
-      invertClose
-        ? "bg-neutral-50/50 text-neutral-900"
-        : "bg-neutral-950/50 text-neutral-50",
-    ]}
+    class="group fixed top-4 right-4 z-20 cursor-pointer p-1 transition active:scale-95"
     type="button"
     command="close"
     commandfor={id}
     data-lightbox-close={id}
   >
-    <Icon class="size-8" name="mdi:close" />
+    <Icon
+      class="size-10 rounded-full p-2 transition-colors"
+      class:list={[
+        invertClose
+          ? "bg-neutral-50/50 text-neutral-900 group-hover:bg-neutral-50 group-focus-visible:bg-neutral-50"
+          : "bg-neutral-950/50 text-neutral-50 group-hover:bg-neutral-950 group-focus-visible:bg-neutral-950",
+      ]}
+      name="mdi:close"
+    />
   </button>
   <FadeImage class:list={[className, classList]} {...props} />
 </dialog>
