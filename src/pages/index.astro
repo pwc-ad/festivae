@@ -17,42 +17,53 @@ import Main from "../components/Main.astro";
 import Link from "../components/Link.astro";
 
 // const { src: sillasSrc } = await getSillas();
-const lineup = [
-  {
-    label: "Battito B2B Cousie",
-    links: ["battito.o", "_ferminnnn"],
-  },
-  {
-    label: "Sindicato Drone",
-    link: "sindicatodeldrone",
-  },
-  {
-    label: "Vuelo Nocturno",
-    link: "vuelonocturnobanda",
-  },
-  {
-    label: "Croma Ki",
-    links: ["lucatelmo_", "julidw__"],
-  },
-  {
-    label: "Jump3r",
-    link: "jump3r___",
-  },
-  {
-    label: "Paimei",
-    link: "paimei.kon",
-  },
-  {
-    label: "MVKV",
-    link: "cruzoblander",
-  },
-  {
-    label: "GNL",
-    link: "gasnaturalicuado",
-  },
-] as const satisfies Array<
-  { label: string } & ({ link: string } | { links: Array<string> })
->;
+const lineup = (
+  [
+    {
+      label: "Battito B2B Cousie",
+      links: ["battito.o", "_ferminnnn"],
+    },
+    {
+      label: "Sindicato Drone",
+      link: "sindicatodeldrone",
+    },
+    {
+      label: "Vuelo Nocturno",
+      link: "vuelonocturnobanda",
+    },
+    {
+      label: "Croma Ki",
+      links: ["lucatelmo_", "julidw__"],
+    },
+    {
+      label: "Jump3r",
+      link: "jump3r___",
+    },
+    {
+      label: "Paimei",
+      link: "paimei.kon",
+    },
+    {
+      label: "MVKV",
+      link: "cruzoblander",
+    },
+    {
+      label: "GNL",
+      link: "gasnaturalicuado",
+    },
+  ] as const satisfies Array<
+    { label: string } & ({ link: string } | { links: Array<string> })
+  >
+).sort((a, b) => {
+  const joinInfo = (value: typeof a | typeof b) => {
+    if ("links" in value) {
+      return `${value.label}${value.links.join("")}`;
+    }
+    return `${value.label}${value.link}`;
+  };
+
+  return joinInfo(b).length - joinInfo(a).length;
+});
 ---
 
 <Layout index>

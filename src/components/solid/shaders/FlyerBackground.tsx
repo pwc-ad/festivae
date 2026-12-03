@@ -6,20 +6,15 @@ import {
   Group,
   SolidColor,
 } from "shaders/solid";
-import { createSignal } from "solid-js";
 
 import isMotionSafe from "../primitives/motion-safe";
-
-const [hasFadedIn, setHasFadedIn] = createSignal(false);
 
 export default function ShaderEffect() {
   return (
     <Shader
       class={cx(
-        "absolute inset-0 z-20 size-full mix-blend-overlay transition-opacity duration-500",
-        !hasFadedIn() && "starting:opacity-0",
+        "absolute inset-0 z-20 size-full mix-blend-overlay transition-opacity duration-500 delay-150 starting:opacity-0",
       )}
-      onReady={() => setHasFadedIn(true)}
       disableTelemetry
     >
       <Group>

@@ -204,7 +204,7 @@ const info = [
           </header>
           <div
             aria-hidden="true"
-            class="fixed inset-0 -z-10 flex h-lvh w-lvw flex-col items-center justify-center overflow-hidden"
+            class="fixed inset-0 -z-10 h-svh w-svw overflow-hidden"
             class:list={[!index && "sm:justify-end"]}
           >
             <Image
@@ -212,23 +212,25 @@ const info = [
               src={background}
               alt=""
             />
-            {!index && (
+            <div class="relative z-10 flex size-full flex-col items-center justify-center">
+              {!index && (
+                <FadeImage
+                  class="w-full rotate-180 object-cover transition delay-150 duration-300 sm:hidden starting:opacity-0 motion-safe:starting:scale-110"
+                  src={secondaryForeground}
+                  alt=""
+                />
+              )}
               <FadeImage
-                class="relative z-10 w-full rotate-180 object-cover transition delay-150 duration-300 sm:hidden starting:opacity-0 motion-safe:starting:scale-105"
-                src={secondaryForeground}
+                class="transition delay-150 duration-300 starting:opacity-0"
+                class:list={[
+                  index
+                    ? "w-full max-w-(--breakpoint-md) object-contain motion-safe:starting:scale-80"
+                    : "w-full object-cover motion-safe:starting:scale-110",
+                ]}
+                src={index ? mainForeground : secondaryForeground}
                 alt=""
               />
-            )}
-            <FadeImage
-              class="relative z-10 transition duration-300 starting:opacity-0"
-              class:list={[
-                index
-                  ? "w-full max-w-(--breakpoint-md) object-contain motion-safe:starting:scale-80"
-                  : "w-full object-cover delay-150 motion-safe:starting:scale-105",
-              ]}
-              src={index ? mainForeground : secondaryForeground}
-              alt=""
-            />
+            </div>
             <Background transition:persist client:only="solid-js" />
           </div>
         </Fragment>
