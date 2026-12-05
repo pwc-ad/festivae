@@ -11,7 +11,7 @@
   const { class: className, children, ...rest }: Props = $props();
 </script>
 
-<CopyText copy="festivae.mp" class={className} {...rest}>
+<CopyText copy="festivae.x.2026" class={className} {...rest}>
   {#snippet header()}
     ¡Hacenos tu aporte!
   {/snippet}
