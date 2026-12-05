@@ -1,8 +1,7 @@
 ---
-import predio from "../assets/predio.jpeg";
-import plantaBaja from "../assets/planta-baja.jpeg";
-import primerPiso from "../assets/primer-piso.jpeg";
-import segundoPiso from "../assets/segundo-piso.jpeg";
+import predio from "../assets/predio.jpg";
+import plantaBaja from "../assets/planta-baja.jpg";
+import primerPiso from "../assets/primer-piso.jpg";
 import Layout from "../layouts/Layout.astro";
 import Main from "../components/Main.astro";
 import LightBox from "../components/LightBox.astro";
@@ -23,14 +22,13 @@ import List from "../components/List.astro";
           src={predio}
           alt="Predio"
         />
+        <p>En el exterior, al centro del predio: el escenario.</p>
         <p>
-          Al fondo a la derecha, dentro del edificio principal, se encuentra el
-          buffet.
+          Al fondo a la izquierda, cruzando el patio, en orden: "Aero" – Huadita
+          & Lihuel (exterior), instalaciones y performances de Laboratorio 2
+          (galpón 2)
         </p>
-        <p>
-          Al fondo a la izquierda, cruzando el patio, se encuentra el escenario
-          dentro del galpón.
-        </p>
+        <p>A la derecha del escenario, el buffet</p>
       </Container>
       <Container as="section" class="text-lg md:text-2xl">
         <header>
@@ -45,16 +43,21 @@ import List from "../components/List.astro";
         />
         <p>Exposiciones en las aulas de planta baja:</p>
         <List>
-          <li>Aula 4: Laboratorio 6</li>
-          <li>Aula 5: Laboratorio 5</li>
-          <li>Aula 7: Laboratorio 3</li>
-          <li>Aula 10: Laboratorio 3</li>
-          <li>Aula 11: Laboratorio de tecnologías inmersivas</li>
-          <li>Aula 12: Laboratorio 3</li>
-          <li>Aula 13: Aula intergaláctica universitaria</li>
-          <li>Aula 14: Laboratorio 2</li>
+          <li>Aulas 3 y 5: Tecnologías Hipermediales y Laboratorio 4</li>
+          <li>
+            Aula 6: Tecnologías inmersivas y laboratorio de creación algoritmica
+          </li>
+          <li>Aulas 10 y 12: Taller de técnicas y procesos materiales</li>
+          <li>Aula 13: Mapa de la policía / caos y partido pirata</li>
+          <li>
+            Aula 14: REA (Red de Estudiantes
+            <span aria-hidden="true">Autoconvocadxs</span><span class="sr-only">
+              Autoconvocades
+            </span>
+            )
+          </li>
         </List>
-        <p>En este piso hay baños.</p>
+        <p>En este piso hay baños</p>
       </Container>
       <Container as="section" class="text-lg md:text-2xl">
         <header>
@@ -69,30 +72,11 @@ import List from "../components/List.astro";
         />
         <p>Exposiciones en las aulas del primer piso:</p>
         <List>
-          <li>Aulas 102 a 106: Laboratorio 1</li>
-          <li>Aula 107: Taller de técnicas y procesos materiales</li>
-          <li>Aulas 109 y 110: Laboratorio de performance sonora y visual</li>
-          <li>Aulas 111 y 113: Laboratorio 3</li>
-          <li>Aulas 114 a 116: Laboratorio 1</li>
+          <li>Aula 101: Microcine de finales de Laboratorio 4</li>
+          <li>Aulas 102, 103, 104, 106, 107, 109, 110, 112: Laboratorio 4</li>
+          <li>Aulas 113 y 114: Laboratorio 6</li>
         </List>
-        <p>En este piso hay baños.</p>
-      </Container>
-      <Container as="section" class="text-lg md:text-2xl">
-        <header>
-          <Heading as="h2" id="segundo-piso"> Segundo piso </Heading>
-        </header>
-        <LightBox
-          id="lightbox-segundo-piso"
-          class="brightness-125 contrast-125"
-          quality={10}
-          src={segundoPiso}
-          alt="Segundo piso"
-        />
-        <p>Exposiciones en las aulas del segundo piso:</p>
-        <List>
-          <li>Aula 201: Aula Carlos Sztaynberg</li>
-          <li>Aulas 205 a 209: Galería de interfaces</li>
-        </List>
+        <p>En este piso hay baños</p>
       </Container>
     </Container>
   </Main>
