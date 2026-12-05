@@ -7,38 +7,50 @@ import Popover from "../solid/Popover.tsx";
 import NavLink from "./NavLink.astro";
 import NavElement from "./NavElement.astro";
 import Link from "../Link.astro";
+import type { LinkObject } from "../../lib/constants";
 
 const { routePattern: pathname } = Astro;
 
-type Route = Partial<ComponentProps<typeof NavLink>>;
+type Route = Partial<
+  LinkObject & {
+    cta?: true;
+    external?: boolean;
+    icon?: string;
+  }
+>;
 
 const NAV_ROUTES = [
   {
     href: "/",
-    name: "Inicio",
+    label: "Inicio",
   },
   {
     cta: true,
     href: "/aportes",
-    name: "Aportes",
+    label: "Aportes",
   },
   {
     href: "/mapa",
-    name: "Mapa",
+    label: "Mapa",
   },
 ] as const satisfies Array<Route>;
 const MENU_ROUTES = [
   {
     href: "/cronogramas",
-    name: "Cronogramas",
+    label: "Cronogramas",
   },
   {
     href: "/codigo-de-convivencia",
-    name: "Convivencia",
+    label: "Convivencia",
   },
   {
     href: "/obras-destacadas",
-    name: "Obras destacadas",
+    label: "Obras destacadas",
+  },
+  {
+    href: "https://archivae.vercel.app/",
+    external: true,
+    label: "Archivo interactivo",
   },
 ] as const satisfies Array<Route>;
 
@@ -46,12 +58,12 @@ const SOCIALS = [
   {
     href: "https://www.youtube.com/@festivaaee",
     icon: "mdi:youtube",
-    name: "YouTube",
+    label: "YouTube",
   },
   {
     href: "https://www.instagram.com/festiv.ae/",
     icon: "mdi:instagram",
-    name: "Instagram",
+    label: "Instagram",
   },
 ] as const satisfies Array<Route>;
 ---
@@ -66,8 +78,9 @@ const SOCIALS = [
       tabindex="-1"
     >
       {
-        NAV_ROUTES.map(({ href, name, ...rest }) => {
+        NAV_ROUTES.map(({ href, label, ...rest }) => {
           const isCta = "cta" in rest;
+          const isExternal = "external" in rest;
           const isPath = pathname === href;
           return (
             <li>
@@ -82,16 +95,19 @@ const SOCIALS = [
                   isPath && "text-neutral-50",
                 ]}
                 {href}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                target={isExternal ? "_blank" : undefined}
               >
-                {name}
+                {label}
               </NavElement>
             </li>
           );
         })
       }
       {
-        MENU_ROUTES.slice(0, 2).map(({ href, name }) => {
+        MENU_ROUTES.slice(0, 2).map(({ href, label, ...rest }) => {
           const isPath = pathname === href;
+          const isExternal = "external" in rest;
           return (
             <li class="max-md:hidden">
               <NavElement
@@ -99,8 +115,10 @@ const SOCIALS = [
                 class="block w-full underline"
                 class:list={[isPath && "text-neutral-50"]}
                 {href}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                target={isExternal ? "_blank" : undefined}
               >
-                {name}
+                {label}
               </NavElement>
             </li>
           );
@@ -111,23 +129,32 @@ const SOCIALS = [
           <div slot="content">
             <ul>
               {
-                MENU_ROUTES.map(({ href, name }) => (
-                  <li class="block md:hidden">
-                    <NavElement as="a" class="block w-full underline" {href}>
-                      {name}
-                    </NavElement>
-                  </li>
-                ))
+                MENU_ROUTES.map(({ href, label, ...rest }, index) => {
+                  const isExternal = "external" in rest;
+                  return (
+                    <li class="block" class:list={[index < 2 && "md:hidden"]}>
+                      <NavElement
+                        as="a"
+                        class="block w-full underline"
+                        {href}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        target={isExternal ? "_blank" : undefined}
+                      >
+                        {label}
+                      </NavElement>
+                    </li>
+                  );
+                })
               }
               {
-                SOCIALS.map(({ href, name, icon }) => (
+                SOCIALS.map(({ href, label, icon }) => (
                   <li class="block">
                     <Link
                       class="flex items-center justify-between gap-3 px-4 py-3"
                       external
                       {href}
                     >
-                      {name}{" "}
+                      {label}{" "}
                       <Icon class="size-6" name={icon} aria-hidden="true" />
                     </Link>
                   </li>
