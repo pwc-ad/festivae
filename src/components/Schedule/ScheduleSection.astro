@@ -1,6 +1,7 @@
 ---
 import Container from "../Container.astro";
 import Heading from "../Heading.astro";
+import ScheduleItems from "./ScheduleItems.astro";
 import type { ScheduleItem } from "./types";
 
 interface Props {
@@ -18,4 +19,5 @@ const { id, title, items } = Astro.props;
       <h4 class="text-3xl">{title}</h4>
     </Heading>
   </header>
+  <ScheduleItems {items} />
 </Container>
