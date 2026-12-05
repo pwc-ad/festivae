@@ -1,0 +1,24 @@
+---
+import type { ScheduleItem } from "./types";
+
+export interface Props {
+  items: Array<ScheduleItem>;
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="flex flex-col gap-6 text-3xl">
+  {
+    items.map(({ label, info }) => (
+      <li class="flex flex-wrap items-center justify-center gap-2 sm:flex-nowrap">
+        <p class="flex size-full h-32 items-center justify-center px-3 text-center backdrop-invert backdrop-opacity-75">
+          {label}
+        </p>
+        <p class="flex size-full h-32 items-center justify-center px-3 text-center backdrop-invert backdrop-opacity-75">
+          {info}
+        </p>
+      </li>
+    ))
+  }
+</ul>

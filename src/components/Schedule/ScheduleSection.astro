@@ -1,0 +1,21 @@
+---
+import Container from "../Container.astro";
+import Heading from "../Heading.astro";
+import type { ScheduleItem } from "./types";
+
+interface Props {
+  id: string;
+  title: string;
+  items: Array<ScheduleItem>;
+}
+
+const { id, title, items } = Astro.props;
+---
+
+<Container as="section" class="">
+  <header>
+    <Heading as="div" {id}>
+      <h4 class="text-3xl">{title}</h4>
+    </Heading>
+  </header>
+</Container>

@@ -1,0 +1,162 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Main from "../components/Main.astro";
+import ScheduleArticle from "../components/Schedule/ScheduleArticle.astro";
+import ScheduleSection from "../components/Schedule/ScheduleSection.astro";
+import type { ScheduleItem } from "../components/Schedule/types";
+
+const titleSections = [
+  "Charlas",
+  "Microcine",
+  "Activaciones",
+] as const satisfies Array<string>;
+
+// TODO add accessible names and reading, had to rush this
+const schedule = {
+  laboratorio2Performances: [
+    {
+      label: "Somnia",
+      info: "21:00 a 21:30",
+    },
+    {
+      label: "Sin título",
+      info: "21:40 a 22:10",
+    },
+    {
+      label: "Par+1",
+      info: "22:30 a 23:00",
+    },
+  ],
+  laboratorio2Instalaciones: [
+    {
+      label: "Shanqarani",
+      info: "21:00 a 21:30",
+    },
+    {
+      label: "Glóbulos",
+      info: "21:40 a 22:10",
+    },
+  ],
+  laboratorio4: [
+    {
+      label: "Microcine",
+      info: "18:30 y 20:30",
+    },
+  ],
+  rea: [
+    {
+      label: "Experiencias de autoorgainzación estudiantil",
+      info: "17:00 a 18:00",
+    },
+    {
+      label: "Cine x Palestina",
+      info: "19:00 a 19:30",
+    },
+    {
+      label: "Muraleada",
+      info: "19:30 a 20:30",
+    },
+    {
+      label: "Jubiladxs le enseñan",
+      info: "20:30 a 21:00",
+    },
+    {
+      label: "Stencileada",
+      info: "21:00 a 22:00",
+    },
+    {
+      label: "Paso a paso, en red x Aye Estévez",
+      info: "22:00 a 23:00",
+    },
+  ],
+  cybercirujas: [
+    {
+      label: "Cybercirujas",
+      info: "Muestra de artes y ciencias",
+    },
+    {
+      label: "RLAB Colectiva URDIR",
+      info: "Tentáculo tecnotextil",
+    },
+    {
+      label: "RAM",
+      info: "Charla de software libre y Android",
+    },
+  ],
+  partidoPirata: [
+    {
+      label: "Partido pirata",
+      info: "20:00 a 21:00",
+    },
+  ],
+} as const satisfies Record<string, Array<ScheduleItem>>;
+---
+
+<Layout section="Cronogramas de charlas, microcine y activaciones">
+  <Main class="gap-6 font-headings uppercase">
+    <article
+      id="content"
+      class="flex flex-col items-center justify-center gap-4 sm:gap-6"
+    >
+      <header class="w-full max-w-sm text-[10dvw] tracking-wide sm:text-6xl">
+        <h3>Cronogramas</h3>
+      </header>
+      <ul class="w-full max-w-sm space-y-6 text-[4.25dvw] sm:text-5xl">
+        {
+          titleSections.map((section) => {
+            return (
+              <li>
+                <span aria-hidden="true">∫</span> {section}
+              </li>
+            );
+          })
+        }
+      </ul>
+      <section class="flex flex-col gap-8">
+        <ScheduleArticle
+          id="laboratorio-2"
+          title="Laboratorio 2"
+          subtitle="Galpón 2"
+        />
+        <ScheduleSection
+          id="laboratorio-2-performaces"
+          title="Performances:"
+          items={schedule.laboratorio2Performances}
+        />
+        <ScheduleSection
+          id="laboratorio-2-instalaciones"
+          title="Instalaciones:"
+          items={schedule.laboratorio2Instalaciones}
+        />
+        <ScheduleArticle
+          id="laboratorio-4"
+          title="Laboratorio 4"
+          subtitle="Aula 101"
+        />
+        <ScheduleArticle
+          id="rea"
+          title={(
+            <>
+              Charlas REA{" "}
+              <span class="sr-only">(red de estudiantes autoconvocades)</span>
+            </>
+          )}
+          subtitle="Aula 14"
+          items={schedule.rea}
+        />
+        <ScheduleArticle
+          id="cybercirujas"
+          title="Charlas / muestras: Cybercirujas"
+          subtitle="Aula 7"
+          items={schedule.cybercirujas}
+        />
+        <ScheduleArticle
+          id="partido-pirata"
+          title="Charla: Partido Pirata"
+          subtitle="Aula 13"
+          items={schedule.partidoPirata}
+        />
+      </section>
+    </article>
+  </Main>
+</Layout>

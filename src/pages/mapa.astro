@@ -8,6 +8,7 @@ import LightBox from "../components/LightBox.astro";
 import Container from "../components/Container.astro";
 import Heading from "../components/Heading.astro";
 import List from "../components/List.astro";
+import Link from "../components/Link.astro";
 ---
 
 <Layout section="Mapa">
@@ -26,9 +27,11 @@ import List from "../components/List.astro";
         <p>
           Al fondo a la izquierda, cruzando el patio, en orden: "Aero" – Huadita
           & Lihuel (exterior), instalaciones y performances de Laboratorio 2
-          (galpón 2)
+          (galpón 2 – ver el <Link href="/cronogramas#laboratorio-2">
+            cronograma
+          </Link>).
         </p>
-        <p>A la derecha del escenario, el buffet</p>
+        <p>A la derecha del escenario, el buffet.</p>
       </Container>
       <Container as="section" class="text-lg md:text-2xl">
         <header>
@@ -43,21 +46,28 @@ import List from "../components/List.astro";
         />
         <p>Exposiciones en las aulas de planta baja:</p>
         <List>
-          <li>Aulas 3 y 5: Tecnologías Hipermediales y Laboratorio 4</li>
+          <li>Aulas 3 y 5: Tecnologías Hipermediales y Laboratorio 4.</li>
           <li>
-            Aula 6: Tecnologías inmersivas y laboratorio de creación algoritmica
+            Aula 6: Tecnologías inmersivas y laboratorio de creación
+            algoritmica.
           </li>
-          <li>Aulas 10 y 12: Taller de técnicas y procesos materiales</li>
-          <li>Aula 13: Mapa de la policía / caos y partido pirata</li>
+          <li>Aulas 10 y 12: Taller de técnicas y procesos materiales.</li>
           <li>
-            Aula 14: REA (Red de Estudiantes
+            Aula 13: Mapa de la policía / caos y partido pirata (ver <Link
+              href="/cronogramas#partido-pirata"
+            >
+              cronograma
+            </Link>).
+          </li>
+          <li>
+            Aula 14: REA (Red de Estudiantes{" "}
             <span aria-hidden="true">Autoconvocadxs</span><span class="sr-only">
               Autoconvocades
-            </span>
-            )
+            </span> – ver <Link href="/cronogramas#rea"> cronograma </Link>
+            ).
           </li>
         </List>
-        <p>En este piso hay baños</p>
+        <p>En este piso hay baños.</p>
       </Container>
       <Container as="section" class="text-lg md:text-2xl">
         <header>
@@ -72,11 +82,15 @@ import List from "../components/List.astro";
         />
         <p>Exposiciones en las aulas del primer piso:</p>
         <List>
-          <li>Aula 101: Microcine de finales de Laboratorio 4</li>
-          <li>Aulas 102, 103, 104, 106, 107, 109, 110, 112: Laboratorio 4</li>
-          <li>Aulas 113 y 114: Laboratorio 6</li>
+          <li>
+            Aula 101: Microcine de finales de Laboratorio 4 (
+            <Link href="/cronogramas#laboratorio-4"> cronograma </Link>
+            ).
+          </li>
+          <li>Aulas 102, 103, 104, 106, 107, 109, 110, 112: Laboratorio 4.</li>
+          <li>Aulas 113 y 114: Laboratorio 6.</li>
         </List>
-        <p>En este piso hay baños</p>
+        <p>En este piso hay baños.</p>
       </Container>
     </Container>
   </Main>

@@ -25,19 +25,20 @@ const NAV_ROUTES = [
   {
     href: "/mapa",
     name: "Mapa",
-    smallIcon: true,
   },
 ] as const satisfies Array<Route>;
 const MENU_ROUTES = [
   {
+    href: "/cronogramas",
+    name: "Cronogramas",
+  },
+  {
     href: "/codigo-de-convivencia",
     name: "Convivencia",
-    smallIcon: true,
   },
   {
     href: "/obras-destacadas",
     name: "Obras destacadas",
-    smallIcon: true,
   },
 ] as const satisfies Array<Route>;
 
@@ -89,7 +90,7 @@ const SOCIALS = [
         })
       }
       {
-        MENU_ROUTES.map(({ href, name }) => {
+        MENU_ROUTES.slice(0, 2).map(({ href, name }) => {
           const isPath = pathname === href;
           return (
             <li class="max-md:hidden">
