@@ -117,7 +117,8 @@ const info = [
     alt=""
   />
   <div
-    class="relative z-10 flex size-full flex-col items-center justify-center"
+    class="relative z-10 flex size-full flex-col items-center"
+    class:list={index ? "justify-end" : "justify-between sm:justify-end"}
   >
     {
       !index && (
