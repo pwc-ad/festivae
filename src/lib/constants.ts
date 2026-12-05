@@ -20,8 +20,7 @@ export const supportsInterestFor =
   ("interestfor" in HTMLAnchorElement.prototype ||
     "interestfor" in HTMLButtonElement.prototype);
 
-
 export interface LinkObject {
-  label: string
-  href: string
+  label: string;
+  href: string;
 }

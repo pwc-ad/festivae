@@ -37,8 +37,6 @@
     dialog = element;
   }
 
-
-
   function onclose() {
     open = false;
   }
@@ -49,8 +47,7 @@
   }
 
   $effect(() => {
-    const supportsInvokerCommands =
-      "commandForElement" in trigger;
+    const supportsInvokerCommands = "commandForElement" in trigger;
     if (!supportsInvokerCommands) {
       if (open) {
         dialog.showModal();

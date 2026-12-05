@@ -7,10 +7,7 @@ const { "class:list": classList, ...props } = cleanAstroClasslist(Astro.props);
 
 <svg
   {...props}
-  class:list={[
-    "drop-shadow-centered-lg drop-shadow-neutral-950 transition",
-    ...classList,
-  ]}
+  class:list={["transition", ...classList]}
   width="560"
   height="560"
   viewBox="0 0 560 560"

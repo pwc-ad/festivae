@@ -23,17 +23,15 @@ import Layout from "../layouts/Layout.astro";
             Colaborá con nuestro proyecto:
           </Heading>
         </header>
-        <GlowTag as="p" class="drop-shadow-neutral-50">
-          Podes hacer tu aporte a nuestro alias:
-        </GlowTag>
+        <p class="text-2xl">Podes hacer tu aporte a nuestro alias:</p>
         <div class="flex items-center justify-center gap-4 text-center">
-          <GlowTag as="p" class="drop-shadow-neutral-50">
+          <p class="text-xl">
             <code>festivae.mp</code>
-          </GlowTag>
+          </p>
           <p class="noscript:hidden">
             <CopyBankAlias
               client:load
-              class="animate-tada rounded-md bg-fae-orange/90 px-5 py-2 leading-none font-bold text-neutral-950 uppercase drop-shadow-centered drop-shadow-fae-orange/50 transition animate-duration-1000 animate-iteration-count-4 hover:animate-none hover:bg-fae-orange hover:drop-shadow-fae-orange focus:animate-none active:scale-95 active:bg-fae-orange/85 motion-reduce:animate-none"
+              class="animate-tada rounded-md bg-fae-orange/90 px-5 py-2 text-xl leading-none font-bold text-neutral-950 uppercase drop-shadow-centered drop-shadow-fae-orange/50 transition animate-duration-1000 animate-iteration-count-4 hover:animate-none hover:bg-fae-orange hover:drop-shadow-fae-orange focus:animate-none active:scale-95 active:bg-fae-orange/85 motion-reduce:animate-none"
               command="show-modal"
             >
               Copiar

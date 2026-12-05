@@ -13,7 +13,7 @@ import { redirects } from "./src/lib/redirects";
 // https://astro.build/config
 export default defineConfig({
   devToolbar: {
-    enabled: false
+    enabled: false,
   },
   vite: {
     plugins: [typegpuPlugin(), tailwindcss()],
@@ -39,12 +39,7 @@ export default defineConfig({
     clientOptimalDirective(),
     icon({
       include: {
-        mdi: [
-          "close",
-          "google-maps",
-          "instagram",
-          "youtube",
-        ],
+        mdi: ["close", "google-maps", "instagram", "youtube"],
       },
     }),
     svelte(),

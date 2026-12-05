@@ -13,7 +13,7 @@ export default function ShaderEffect() {
   return (
     <Shader
       class={cx(
-        "absolute inset-0 z-20 size-full mix-blend-overlay transition-opacity duration-500 delay-150 starting:opacity-0",
+        "absolute inset-0 z-20 size-full mix-blend-overlay transition-opacity delay-150 duration-500 starting:opacity-0",
       )}
       disableTelemetry
     >

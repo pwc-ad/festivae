@@ -10,6 +10,7 @@
     "fmt": "prettier . --write"
   },
   "dependencies": {
+    "@astro-community/astro-embed-youtube": "^0.5.10",
     "@astrojs/solid-js": "^7.1.6",
     "@astrojs/svelte": "^9.1.2",
     "@pmndrs/detect-gpu": "^6.0.12",
@@ -35,5 +36,5 @@
     "sharp": "^0.35.3",
     "unplugin-typegpu": "^0.12.9"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.26.0"
 }

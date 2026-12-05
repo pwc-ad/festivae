@@ -1,0 +1,143 @@
+---
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import text from "../assets/text.png";
+import background from "../assets/background.png";
+import mainForeground from "../assets/main-foreground.png";
+import secondaryForeground from "../assets/secondary-foreground.png";
+import FlyerBackground from "../components/solid/shaders/FlyerBackground";
+import {
+  DATE_DISPLAY,
+  DATE_END_UTC,
+  DATE_UTC,
+  type LinkObject,
+} from "../lib/constants";
+import FadeImage from "./FadeImage.astro";
+import Link from "./Link.astro";
+import Stream from "./Stream.astro";
+
+interface Props {
+  index?: boolean;
+}
+
+const { index } = Astro.props;
+
+const dateSegments = [
+  {
+    day: "numeric",
+  },
+  { month: "numeric" },
+  { year: "numeric" },
+] as const satisfies Array<Intl.DateTimeFormatOptions>;
+
+const info = [
+  "Edición X",
+  "—",
+  {
+    label: "UNTREF Villa Lynch",
+    href: "https://www.google.com/maps/place/UNTREF+Sede+Lynch/@-34.5988708,-58.5278781,19z/data=!4m6!3m5!1s0x95bcb7bf5c7fe83b:0x5694f47b93932ceb!8m2!3d-34.5984469!4d-58.5277789!16s%2Fg%2F11b8jctkgn?entry=ttu",
+    icon: "mdi:google-maps",
+  },
+  "—",
+  dateSegments
+    .map((options) =>
+      DATE_UTC.toLocaleDateString("es-AR", {
+        ...options,
+        timeZone: "utc",
+      }),
+    )
+    .join("."),
+] as const satisfies Array<string | (LinkObject & { icon: string })>;
+---
+
+<header class="relative z-10 flex w-full flex-col items-center gap-2">
+  <div
+    class="container flex max-w-(--breakpoint-md) flex-col items-center justify-center gap-4 px-4 pt-8 font-headings font-bold tracking-normal uppercase"
+  >
+    <p
+      class="flex w-full flex-wrap items-center justify-between gap-px text-[3.5dvw] tracking-wider sm:text-2xl md:gap-1 md:text-3xl"
+    >
+      {
+        info.map((item) => {
+          if (typeof item === "string") {
+            return <span class="shrink-0">{item}</span>;
+          }
+
+          const { label, href, icon } = item;
+
+          return (
+            <Link class="flex items-center gap-2" href={href} external>
+              {label} <Icon aria-hidden="true" class="md:size-8" name={icon} />
+            </Link>
+          );
+        })
+      }
+    </p>
+    <FadeImage src={text} alt="FestivAE" class="uppercase" priority />
+    <div class="w-full">
+      <h1 class="sr-only">FestivAE</h1>
+      <h2
+        class="w-full text-[4.75dvw] tracking-wider text-fae-orange sm:text-3xl md:text-4xl"
+      >
+        Festival de Artes Electrónicas
+      </h2>
+      <p class="sr-only">
+        FestivAE (festival de Artes Electrónicas), décima edición,{" "}
+        {DATE_DISPLAY}{" "}
+      </p>
+      <p
+        aria-hidden="true"
+        class="w-full text-right text-[4.75dvw] tracking-wider normal-case sm:text-3xl md:text-4xl"
+      >
+        {
+          [DATE_UTC, DATE_END_UTC]
+            .map((time) =>
+              time.toLocaleTimeString("es-AR", {
+                hour: "2-digit",
+                hour12: false,
+                timeZone: "utc",
+              }),
+            )
+            .join(" a ")
+        }{" "}
+        hs - Entrada libre y gratuita
+      </p>
+    </div>
+  </div>
+  <Stream />
+</header>
+<div
+  aria-hidden="true"
+  class="fixed inset-0 -z-10 h-svh w-svw overflow-hidden"
+  class:list={[!index && "sm:justify-end"]}
+>
+  <Image
+    class="absolute inset-0 size-full object-cover"
+    src={background}
+    alt=""
+  />
+  <div
+    class="relative z-10 flex size-full flex-col items-center justify-center"
+  >
+    {
+      !index && (
+        <FadeImage
+          class="w-full rotate-180 object-cover brightness-90 transition delay-150 duration-300 sm:hidden starting:opacity-0 motion-safe:starting:scale-110"
+          src={secondaryForeground}
+          alt=""
+        />
+      )
+    }
+    <FadeImage
+      class="brightness-75 contrast-150 transition delay-150 duration-300 starting:opacity-0"
+      class:list={[
+        index
+          ? "w-full max-w-(--breakpoint-md) object-contain motion-safe:starting:scale-80"
+          : "w-full object-cover motion-safe:starting:scale-110",
+      ]}
+      src={index ? mainForeground : secondaryForeground}
+      alt=""
+    />
+  </div>
+  <FlyerBackground transition:persist client:only="solid-js" />
+</div>

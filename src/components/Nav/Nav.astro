@@ -72,13 +72,12 @@ const SOCIALS = [
             <li>
               <NavElement
                 as="a"
-                class="block w-full underline"
+                class="block w-full underline transition active:scale-90"
                 class:list={[
-                  isCta &&
-                    "text-neutral-50 uppercase drop-shadow-centered drop-shadow-fae-green transition active:scale-90",
+                  isCta && "drop-shadow-centered drop-shadow-fae-orange",
                   isCta &&
                     !isPath &&
-                    "animate-tada animate-duration-1000 animate-iteration-count-4 hover:animate-none focus:animate-none motion-reduce:animate-none",
+                    "animate-tada text-neutral-200 animate-duration-1000 animate-iteration-count-4 hover:animate-none focus:animate-none motion-reduce:animate-none",
                   isPath && "text-neutral-50",
                 ]}
                 {href}
@@ -141,7 +140,7 @@ const SOCIALS = [
               !NAV_ROUTES.some(({ href }) => href === pathname) &&
                 "text-neutral-50",
             ]}
-            slot="trigger">Menu</NavElement
+            slot="trigger">Ver más</NavElement
           >
         </Popover>
       </li>

@@ -1,3 +1,1 @@
-export type Component = (
-  props: any,
-) => any;
+export type Component = (props: any) => any;
